@@ -9,12 +9,21 @@ Audit an iOS (or iPadOS/macOS/visionOS) app for compliance with Apple's
 [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 before it is submitted to App Review, or to diagnose an existing rejection.
 
+This skill is framework-agnostic: the guidelines apply to the compiled
+binary submitted to App Review, regardless of whether the app is built
+with native Xcode/Swift, Flutter, React Native, Expo, Ionic/Capacitor,
+Cordova, Unity, .NET MAUI/Xamarin, or Kotlin/Compose Multiplatform.
+
 ## Workflow
 
-1. **Scope the review.** Identify the project type (Xcode project / Swift
-   Package / React Native / Flutter / etc.), the `Info.plist`,
-   entitlements files, privacy manifest (`PrivacyInfo.xcprivacy`), and any
-   App Store Connect metadata files (descriptions, screenshots, age rating
+1. **Scope the review.** Identify the project's framework/toolchain, then
+   use `reference/framework-locations.md` to locate the equivalent of
+   `Info.plist`, entitlements, privacy manifest
+   (`PrivacyInfo.xcprivacy`), and IAP/payment code for that framework
+   (these may live in platform-specific subfolders, generated at build
+   time via config plugins, or declared in a cross-platform config file
+   like `app.json`/`pubspec.yaml`/`capacitor.config`). Also note any App
+   Store Connect metadata files (descriptions, screenshots, age rating
    questionnaire) available in the repo.
 
 2. **Run the checklist.** Work through
@@ -61,3 +70,6 @@ before it is submitted to App Review, or to diagnose an existing rejection.
 - `reference/guidelines-checklist.md` — condensed checklist of the most
   frequently cited App Store Review Guideline sections with concrete
   code/config signals to look for.
+- `reference/framework-locations.md` — table of where to find
+  `Info.plist`, entitlements, privacy manifest, and IAP code across
+  common iOS app frameworks.

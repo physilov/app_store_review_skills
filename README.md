@@ -16,6 +16,14 @@ Program Policies before submission.
   (restricted permissions, Data safety, Play Billing, ads placement,
   Families, security/dynamic code loading checks).
 
+Both skills are **framework-agnostic** — review applies to the compiled
+binary, so the same checklists work whether the app is built with native
+Xcode/Android Studio, Flutter, React Native, Expo, Ionic/Capacitor,
+Cordova, Unity, .NET MAUI/Xamarin, or Kotlin/Compose Multiplatform. Each
+skill includes a `reference/framework-locations.md` table mapping common
+frameworks to where their manifest/Info.plist/entitlements/Gradle config
+actually live.
+
 Each skill follows the [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills)
 format: a `SKILL.md` with YAML frontmatter (`name`, `description`) plus a
 `reference/` directory with detailed checklists the agent loads on

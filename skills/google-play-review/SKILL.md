@@ -9,14 +9,24 @@ Audit an Android app for compliance with the
 [Google Play Developer Program Policies](https://play.google.com/about/developer-content-policy/)
 before release, or to diagnose an existing policy rejection/suspension.
 
+This skill is framework-agnostic: the policies apply to the compiled
+APK/AAB submitted to Play, regardless of whether the app is built with
+native Android Studio/Kotlin/Java, Flutter, React Native, Expo,
+Ionic/Capacitor, Cordova, Unity, .NET MAUI/Xamarin, or Kotlin/Compose
+Multiplatform.
+
 ## Workflow
 
-1. **Scope the review.** Identify the project type (Gradle/Android
-   Studio, Flutter, React Native, Kotlin Multiplatform, etc.), locate
-   `AndroidManifest.xml`, `build.gradle`/`build.gradle.kts` (for
-   `targetSdkVersion`/`compileSdkVersion`/permissions), and any Play
-   Console metadata (Data safety form, content rating questionnaire,
-   store listing copy).
+1. **Scope the review.** Identify the project's framework/toolchain, then
+   use `reference/framework-locations.md` to locate
+   `AndroidManifest.xml`, the Gradle config (`targetSdkVersion`/
+   `compileSdkVersion`/permissions/dependencies), and billing setup for
+   that framework (these may live in platform-specific subfolders,
+   generated at build time via config plugins, or declared in a
+   cross-platform config file like `app.json`/`pubspec.yaml`/
+   `capacitor.config`). Also note any Play Console metadata (Data safety
+   form, content rating questionnaire, store listing copy) available in
+   the repo.
 
 2. **Run the checklist.** Work through
    `reference/policy-checklist.md`, which groups common rejection causes
@@ -74,3 +84,6 @@ before release, or to diagnose an existing policy rejection/suspension.
 - `reference/policy-checklist.md` — condensed checklist of the most
   frequently cited Google Play policy areas with concrete code/config
   signals to look for.
+- `reference/framework-locations.md` — table of where to find
+  `AndroidManifest.xml`, Gradle config, and billing setup across common
+  Android app frameworks.
